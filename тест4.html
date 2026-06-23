@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="фотонах/logo.jpg" type="image/x-icon">
+    <title>Для Ульяны ❤️</title>
+    <link rel="stylesheet" href="yla.css">
+    <audio src="видеонах/music.mp3" autoplay loop style="display: none;"></audio>
+    
+
+<style>
+    /* Полупрозрачное меню */
+    .menu1 {
+        background: rgba(0, 0, 0, 0.3);  /* черный полупрозрачный */
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Полупрозрачные кнопки меню */
+    .menu-btn {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+    
+    .menu-btn:hover {
+        background: rgba(255, 107, 136, 0.7);
+        transform: scale(1.1);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+    
+    /* Полупрозрачные карточки */
+    .photo-item, .message-card, .date-card {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+    
+    /* Текст на полупрозрачном фоне */
+    .photo-caption, .message-text, .date-event {
+        color: white;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    
+    /* Заголовки */
+    .section-title {
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    /* Кнопка для комплиментов */
+    .wish-btn {
+        background: rgba(255, 107, 136, 0.7);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+    }
+    
+    .wish-btn:hover {
+        background: rgba(255, 107, 136, 0.9);
+    }
+    
+    /* Окошко с комплиментом */
+    .wish-display {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        font-size: 24px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+</style>
+    </style>
+</head>
+<body>
+    <header></header>
+    
+    <main>
+        <div class="reg3">
+            <div class="reg4">
+                <div class="menu1">
+                    <div class="menu-items">
+                        <button class="menu-btn" onclick="showSection('photos')">📸 Фото</button>
+                        <button class="menu-btn" onclick="showSection('messages')">💌 Письма</button>
+                        <button class="menu-btn" onclick="showSection('calendar')">📅 Даты</button>
+                        <button class="menu-btn" onclick="showSection('wishes')">✨ Комплименты</button>
+                        <!-- Добавь эту секцию в loveulaa.html внутри div с классом reg4 -->
+
+<div id="puzzle" style="display: none;">
+    <h2 class="section-title">🧩 Пазл из нашего фото</h2>
+    
+    <div class="puzzle-container">
+        <div class="puzzle-controls">
+            <button class="puzzle-btn" onclick="shufflePuzzle()">🔀 Перемешать</button>
+            <button class="puzzle-btn" onclick="checkPuzzle()">✅ Проверить</button>
+            <button class="puzzle-btn" onclick="showOriginal()">👁️ Показать оригинал</button>
+            <select class="puzzle-select" onchange="changePuzzleImage(this.value)">
+                <option value="фото1">Фото 1</option>
+                <option value="фото2">Фото 2</option>
+                <option value="фото3">Фото 3</option>
+            </select>
+        </div>
+        
+        <div class="puzzle-grid" id="puzzleGrid"></div>
+        
+        <div class="puzzle-message" id="puzzleMessage"></div>
+    </div>
+</div>
+
+<!-- Добавь этот стиль в head или в yla.css -->
+<style>
+    .puzzle-container {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        padding: 30px;
+        margin: 20px auto;
+        max-width: 600px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    
+    .puzzle-controls {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+    
+    .puzzle-btn {
+        padding: 12px 25px;
+        background: rgba(255, 107, 136, 0.7);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 30px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+    
+    .puzzle-btn:hover {
+        background: rgba(255, 107, 136, 0.9);
+        transform: scale(1.05);
+    }
+    
+    .puzzle-select {
+        padding: 12px 25px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 30px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    
+    .puzzle-select option {
+        background: #ff6b88;
+        color: white;
+    }
+    
+    .puzzle-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 10px;
+        border-radius: 20px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .puzzle-piece {
+        aspect-ratio: 1;
+        cursor: pointer;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: 0.3s;
+        position: relative;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .puzzle-piece:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px #ff6b88;
+    }
+    
+    .puzzle-piece img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+    }
+    
+    .puzzle-piece.empty {
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px dashed rgba(255, 107, 136, 0.5);
+    }
+    
+    .puzzle-piece.empty::after {
+        content: '❓';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 30px;
+        color: rgba(255, 107, 136, 0.7);
+    }
+    
+    .puzzle-message {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 20px;
+        color: white;
+        min-height: 50px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(5px);
+        border-radius: 30px;
+    }
+    
+    .original-preview {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 500px;
+        max-height: 500px;
+        border-radius: 20px;
+        box-shadow: 0 0 50px #ff6b88;
+        z-index: 10000;
+        animation: popIn 0.3s ease-out;
+    }
+    
+    @keyframes popIn {
+        0% { transform: translate(-50%, -50%) scale(0); }
+        100% { transform: translate(-50%, -50%) scale(1); }
+    }
+    
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        z-index: 9999;
+        display: none;
+    }
+</style>
+
+<!-- Добавь этот скрипт в loveulaa.html -->
+<script>
+    let puzzlePieces = [];
+    let emptyIndex = 8; // Последний кусочек пустой
+    let currentImage = 'фото1';
+    let puzzleSize = 3; // 3x3 пазл
+    
+    // Создание пазла
+    function createPuzzle(imageName) {
+        const grid = document.getElementById('puzzleGrid');
+        grid.innerHTML = '';
+        
+        // Создаем массив кусочков (0-7 - кусочки, 8 - пустое место)
+        puzzlePieces = [];
+        for (let i = 0; i < 9; i++) {
+            puzzlePieces.push(i);
+        }
+        
+        emptyIndex = 8;
+        
+        // Отображаем пазл
+        renderPuzzle(imageName);
+    }
+    
+    // Отображение пазла
+    function renderPuzzle(imageName) {
+        const grid = document.getElementById('puzzleGrid');
+        grid.innerHTML = '';
+        
+        for (let i = 0; i < puzzlePieces.length; i++) {
+            const pieceIndex = puzzlePieces[i];
+            const piece = document.createElement('div');
+            piece.className = 'puzzle-piece';
+            
+            if (pieceIndex === 8) { // Пустой кусочек
+                piece.classList.add('empty');
+            } else {
+                const img = document.createElement('img');
+                // Здесь нужно указать путь к твоему фото
+                img.src = `фотонах/${imageName}.jpg`; // Измени на свой путь
+                
+                // Позиционирование части изображения
+                const row = Math.floor(pieceIndex / 3);
+                const col = pieceIndex % 3;
+                
+                img.style.objectPosition = `${-col * 100}% ${-row * 100}%`;
+                img.style.transform = 'scale(3)';
+                
+                piece.appendChild(img);
+            }
+            
+            piece.onclick = () => movePiece(i);
+            grid.appendChild(piece);
+        }
+    }
+    
+    // Перемещение кусочка
+    function movePiece(index) {
+        // Проверяем, можно ли переместить (по горизонтали или вертикали)
+        const emptyRow = Math.floor(emptyIndex / 3);
+        const emptyCol = emptyIndex % 3;
+        const pieceRow = Math.floor(index / 3);
+        const pieceCol = index % 3;
+        
+        const isAdjacent = (Math.abs(emptyRow - pieceRow) === 1 && emptyCol === pieceCol) ||
+                          (Math.abs(emptyCol - pieceCol) === 1 && emptyRow === pieceRow);
+        
+        if (isAdjacent) {
+            // Меняем местами
+            [puzzlePieces[index], puzzlePieces[emptyIndex]] = [puzzlePieces[emptyIndex], puzzlePieces[index]];
+            emptyIndex = index;
+            renderPuzzle(currentImage);
+            
+            // Проверяем, собрали ли пазл
+            checkPuzzle();
+        }
+    }
+    
+    // Перемешать пазл
+    function shufflePuzzle() {
+        for (let i = 0; i < 100; i++) {
+            const possibleMoves = [];
+            
+            // Находим возможные ходы
+            const emptyRow = Math.floor(emptyIndex / 3);
+            const emptyCol = emptyIndex % 3;
+            
+            const directions = [
+                { row: emptyRow - 1, col: emptyCol }, // вверх
+                { row: emptyRow + 1, col: emptyCol }, // вниз
+                { row: emptyRow, col: emptyCol - 1 }, // влево
+                { row: emptyRow, col: emptyCol + 1 }  // вправо
+            ];
+            
+            directions.forEach(dir => {
+                if (dir.row >= 0 && dir.row < 3 && dir.col >= 0 && dir.col < 3) {
+                    possibleMoves.push(dir.row * 3 + dir.col);
+                }
+            });
+            
+            // Делаем случайный ход
+            if (possibleMoves.length > 0) {
+                const randomMove = possibleMoves[Math.floor(Math.random() * possibleMoves.length)];
+                [puzzlePieces[randomMove], puzzlePieces[emptyIndex]] = [puzzlePieces[emptyIndex], puzzlePieces[randomMove]];
+                emptyIndex = randomMove;
+            }
+        }
+        
+        renderPuzzle(currentImage);
+        document.getElementById('puzzleMessage').innerHTML = '';
+    }
+    
+    // Проверка собраности пазла
+    function checkPuzzle() {
+        let isCorrect = true;
+        for (let i = 0; i < 8; i++) {
+            if (puzzlePieces[i] !== i) {
+                isCorrect = false;
+                break;
+            }
+        }
+        
+        const message = document.getElementById('puzzleMessage');
+        if (isCorrect && puzzlePieces[8] === 8) {
+            message.innerHTML = '🎉 УРА! ПАЗЛ СОБРАН! ❤️ Ты самая лучшая! 🎉';
+            message.style.background = 'rgba(255, 215, 0, 0.5)';
+            
+            // Добавляем сердечки
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createHeart();
+                }, i * 100);
+            }
+        } else {
+            message.innerHTML = 'Пока не собрано... Продолжай! 💪';
+            message.style.background = 'rgba(255, 255, 255, 0.2)';
+        }
+    }
+    
+    // Показать оригинал фото
+    function showOriginal() {
+        // Создаем затемнение
+        const overlay = document.createElement('div');
+        overlay.className = 'overlay';
+        overlay.style.display = 'block';
+        document.body.appendChild(overlay);
+        
+        // Создаем превью
+        const preview = document.createElement('img');
+        preview.src = `фотонах/${currentImage}.jpg`;
+        preview.className = 'original-preview';
+        document.body.appendChild(preview);
+        
+        // Убираем при клике
+        overlay.onclick = () => {
+            overlay.remove();
+            preview.remove();
+        };
+        preview.onclick = () => {
+            overlay.remove();
+            preview.remove();
+        };
+    }
+    
+    // Смена фото
+    function changePuzzleImage(imageName) {
+        currentImage = imageName;
+        createPuzzle(imageName);
+    }
+    
+    // Функция для создания сердечек (из предыдущего кода)
+    function createHeart() {
+        const container = document.getElementById('heartContainer') || document.body;
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        
+        const hearts = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🩷', '🩵', '🩶', '🤍'];
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        
+        heart.style.position = 'fixed';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (15 + Math.random() * 40) + 'px';
+        heart.style.zIndex = '10001';
+        heart.style.animation = 'fall 3.5s ease-out forwards';
+        
+        document.body.appendChild(heart);
+        
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+    
+    // Инициализация пазла при загрузке
+    document.addEventListener('DOMContentLoaded', () => {
+        // Добавляем пункт меню для пазла
+        const menuItems = document.querySelector('.menu-items');
+        if (menuItems) {
+            const puzzleBtn = document.createElement('button');
+            puzzleBtn.className = 'menu-btn';
+            puzzleBtn.onclick = () => showSection('puzzle');
+            puzzleBtn.innerHTML = '🧩 Пазл';
+            menuItems.appendChild(puzzleBtn);
+        }
+    });
+</script>
+
+<!-- Добавь в функцию showSection обработку секции puzzle -->
+<script>
+    // Обнови функцию showSection
+    function showSection(section) {
+        const sections = ['photos', 'videos', 'music', 'messages', 'calendar', 'wishes', 'puzzle'];
+        sections.forEach(s => {
+            const el = document.getElementById(s);
+            if (el) el.style.display = 'none';
+        });
+        
+        const selected = document.getElementById(section);
+        if (selected) {
+            selected.style.display = 'block';
+            
+            // Если выбрали пазл - создаем его
+            if (section === 'puzzle') {
+                createPuzzle(currentImage);
+            }
+        }
+    }
+</script>
+                    </div>
+                </div>
+                
+                <!-- Секции с контентом -->
+                <div id="photos" style="display: none;">
+                    <!-- галерея -->
+                </div>
+                
+                <div id="messages" style="display: none;">
+                    <!-- письма -->
+                </div>
+                
+                <div id="calendar" style="display: none;">
+                    <!-- календарь -->
+                </div>
+                
+                <div id="wishes" style="display: none;">
+                    <!-- комплименты -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer></footer>
+    
+    <script>
+        function showSection(section) {
+            const sections = ['photos', 'messages', 'calendar', 'wishes'];
+            sections.forEach(s => {
+                const el = document.getElementById(s);
+                if (el) el.style.display = 'none';
+            });
+            
+            const selected = document.getElementById(section);
+            if (selected) selected.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

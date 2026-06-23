@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="фотонах/logo.jpg" type="image/x-icon">
+    <title>我爱乌利亚娜</title>
+    <link rel="stylesheet" href="yla.css" >
+    <audio src="видеонах/music.mp3" autoplay loop style="display: none;"></audio>  <!-- переделать -->
+
+    <style>
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0;
+            animation: fall 3.5s ease-out forwards;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="heart-container" id="heartContainer"></div>
+
+    <header></header>
+
+    <main>
+        <div class="reg1"> 
+            <div class="reg2">
+                <div class="textreg1">
+                    <form id="loginForm">
+                        <input type="text" class="textreg2" id="username">
+                            <input type="password" class="textreg3" id="password">
+                            <button type="submit" class="textreg4">Войти</button>
+                                </form>
+                                
+                                <p id="error" class="textreg5">Неверный логин или пароль</p>
+
+                                <script>
+                                    function createHeart() {
+                                        const container = document.getElementById('heartContainer');
+                                        const heart = document.createElement('div');
+                                        heart.className = 'heart';
+                                        
+                                        const hearts = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🩷', '🩵', '🩶', '🤍'];
+                                        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                                        
+                                        heart.style.left = Math.random() * 100 + '%';
+                                        heart.style.fontSize = (15 + Math.random() * 40) + 'px';
+                                        heart.style.animationDelay = (Math.random() * 0.5) + 's';
+                                        
+                                        container.appendChild(heart);
+                                        
+                                        setTimeout(() => {
+                                            heart.remove();
+                                        }, 4000);
+                                    }
+
+                                    document.getElementById('loginForm').addEventListener('submit', function(e)
+                                    {
+                                        e.preventDefault();
+
+                                        const login = document.getElementById('username').value;
+                                        const pass = document.getElementById('password').value;
+
+                                        const correctLogin = 'Ульяна Астраханцева';
+                                        const correctPass = '180308';
+
+                                        if (login === correctLogin && pass === correctPass)    
+                                            {
+                                                for (let i = 0; i < 50; i++) {
+                                                    setTimeout(() => {
+                                                        createHeart();
+                                                    }, i * 70);
+                                                }
+                                                
+                                                setTimeout(() => {
+                                                    window.location.href = "loveulaa.html";
+                                                }, 3500);
+                                            }
+                                        else 
+                                            {
+                                                document.getElementById('error').style.display = 'block';
+                                            }
+                                    });
+                                </script>
+                </div>
+                <img src="фотонах/регистрация2.png" alt class="fotoreg1" >
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+</body>
+</html>

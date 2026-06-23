@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Выдвижное меню сверху</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            font-family: 'Arial', sans-serif;
+        }
+        
+        /* Кнопка меню */
+        .menu-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 70px;
+            height: 70px;
+            background: #ff6b88;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: 0 5px 20px rgba(255,107,136,0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .menu-button:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: #ff4d6d;
+        }
+        
+        /* Верхнее меню */
+        .top-menu {
+            position: fixed;
+            top: -200px;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+            padding: 20px 0;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .top-menu.open {
+            top: 0;
+        }
+        
+        /* Контейнер пунктов меню */
+        .menu-items {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Пункты меню */
+        .top-menu-item {
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        
+        .top-menu.open .top-menu-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .top-menu.open .top-menu-item:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+        
+        .top-menu.open .top-menu-item:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+        
+        .top-menu.open .top-menu-item:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+        
+        .top-menu-item:hover {
+            background: #ff6b88;
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 10px 30px #ff6b88;
+            border-color: white;
+        }
+        
+        /* Затемнение */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s;
+            z-index: 999;
+        }
+        
+        .menu-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <!-- Кнопка -->
+    <button class="menu-button" onclick="toggleTopMenu()">❤️</button>
+    
+    <!-- Затемнение -->
+    <div class="menu-overlay" id="menuOverlay" onclick="toggleTopMenu()"></div>
+    
+    <!-- Верхнее меню -->
+    <div class="top-menu" id="topMenu">
+        <div class="menu-items">
+            <div class="top-menu-item" onclick="selectTopItem('Фото')">📸 Фото</div>
+            <div class="top-menu-item" onclick="selectTopItem('Письма')">💌 Письма</div>
+            <div class="top-menu-item" onclick="selectTopItem('Календарь')">📅 Календарь</div>
+        </div>
+    </div>
+    
+    <div style="display: flex; justify-content: center; align-items: center; height: 100vh; color: white; font-size: 48px;">
+        ❤️ Для Ульяны ❤️
+    </div>
+    
+    <script>
+        function toggleTopMenu() {
+            const menu = document.getElementById('topMenu');
+            const overlay = document.getElementById('menuOverlay');
+            
+            menu.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+        
+        function selectTopItem(item) {
+            alert(`Выбрано: ${item} ❤️`);
+            toggleTopMenu();
+        }
+    </script>
+</body>
+</html>

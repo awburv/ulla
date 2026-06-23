@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="фотонах/logo.jpg" type="image/x-icon">
+    <title>我爱乌利亚娜</title>
+    <link rel="stylesheet" href="yla.css" >
+
+</head>
+<body>
+        <header></header>
+        <main>
+            <audio src="видеонах/music.mp3" autoplay loop style="display: none;"></audio>
+            <div class="reg3">
+                <button class="menu-button" onclick="toggleTopMenu()">❤️</button>
+                    <!-- Затемнение -->
+                <div class="menu-overlay" id="menuOverlay" onclick="toggleTopMenu()"></div>
+    
+                     <!-- Верхнее меню -->
+                <div class="top-menu" id="topMenu">
+                    <div class="menu-items">
+                        <div class="top-menu-item">
+                            <button style="background: none; border: none;">
+                                <a href="LOVE.html" style="font-size: 14px; display: flex; align-items: center; text-decoration: none; color: white;">
+                                    ❤️
+                                </a>
+                            </button>
+                            
+                        </div>
+
+                        <div class="top-menu-item">
+                            <button style="background: none; border: none;">
+                                <a href="yla.html" style="font-size: 14px; display: flex; align-items: center; text-decoration: none; color: white;">
+                                    🤓 Викторина
+                                </a>
+                            </button>
+                        </div>
+
+                        <div class="top-menu-item">
+                            <button style="background: none; border: none;">
+                                <a href="yla.html" style="font-size: 14px; display: flex; align-items: center; text-decoration: none; color: white;">
+                                    <img src="фотонах/1286853.png" class="vi">
+                                    Выход
+                                </a>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+                    <div class="reg4"> 
+                    </div>
+                </div>
+            </div>
+                    <script>
+                        function toggleTopMenu() {
+                            const menu = document.getElementById('topMenu');
+                            const overlay = document.getElementById('menuOverlay');
+                            
+                            menu.classList.toggle('open');
+                            overlay.classList.toggle('show');
+                        }
+                        
+                        function selectTopItem(item) {
+                            alert(`Выбрано: ${item} ❤️`);
+                            toggleTopMenu();
+                        }
+                    </script>
+        </main>
+        <footer></footer>
+</body>
+</html>

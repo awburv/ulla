@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Вход</title>
+</head>
+<body>
+
+  <h2>Вход в систему</h2>
+
+  <form id="loginForm">
+    <label>Логин: <input type="text" id="username"></label><br>
+    <label>Пароль: <input type="password" id="password"></label><br>
+    <button type="submit">Войти</button>
+  </form>
+
+  <p id="error" style="color: red; display: none;">Неверный логин или пароль</p>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // не даём форме перезагрузить страницу
+
+      const login = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      // ЗАДАЁМ ПРАВИЛЬНУЮ ПАРУ (можно поменять)
+      const correctLogin = 'admin';
+      const correctPass = '12345';
+
+       if (login === correctLogin && pass === correctPass) {
+        // Переход на другую страницу
+        window.location.href = "secret.html";
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    });
+  </script>
+
+</body>
+</html>

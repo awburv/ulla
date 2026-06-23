@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="фотонах/logo.jpg" type="image/x-icon">
+    <title>我爱乌利亚娜</title>
+    <link rel="stylesheet" href="yla.css" >
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .lang-switch {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .lang-btn {
+            padding: 8px 15px;
+            border: 2px solid #ff9a9e;
+            background: white;
+            color: #ff6b88;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .lang-btn.active {
+            background: #ff6b88;
+            color: white;
+            border-color: #ff6b88;
+        }
+        
+        .lang-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: #ff6b88;
+            margin: 20px 0;
+        }
+        
+        .message {
+            font-size: 24px;
+            color: #333;
+            margin: 30px 0;
+            padding: 20px;
+            background: #fff0f3;
+            border-radius: 15px;
+        }
+        
+        .heart-btn {
+            background: #ff6b88;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 10px;
+        }
+        
+        .heart-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px #ff6b88;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="lang-switch">
+            <button class="lang-btn active" id="ruBtn" onclick="setLanguage('ru')">Русский</button>
+            <button class="lang-btn" id="cnBtn" onclick="setLanguage('cn')">中文</button>
+        </div>
+        
+        <h1 id="title">我爱乌利亚娜</h1>
+        
+        <div class="message" id="message">
+            Ты самая лучшая!
+        </div>
+        
+        <button class="heart-btn" onclick="showLove()" id="loveBtn">
+            ❤️ Сказать о любви ❤️
+        </button>
+    </div>
+    
+    <script>
+        let currentLang = 'ru';
+        
+        const texts = {
+            title: {
+                ru: 'Я люблю Ульяну',
+                cn: '我爱乌利亚娜'
+            },
+            message: {
+                ru: 'Ты самая лучшая!',
+                cn: '你是最好的！'
+            },
+            button: {
+                ru: '❤️ Сказать о любви ❤️',
+                cn: '❤️ 说爱 ❤️'
+            },
+            loveMsg: {
+                ru: 'Я тебя очень сильно люблю! ❤️',
+                cn: '我非常爱你！ ❤️'
+            }
+        };
+        
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Обновляем активные кнопки
+            document.getElementById('ruBtn').classList.toggle('active', lang === 'ru');
+            document.getElementById('cnBtn').classList.toggle('active', lang === 'cn');
+            
+            // Обновляем тексты
+            document.getElementById('title').textContent = texts.title[lang];
+            document.getElementById('message').textContent = texts.message[lang];
+            document.getElementById('loveBtn').textContent = texts.button[lang];
+        }
+        
+        function showLove() {
+            document.getElementById('message').textContent = texts.loveMsg[currentLang];
+        }
+    </script>
+</body>
+</html>

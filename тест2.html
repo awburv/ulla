@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Фото-кнопка</title>
+    <style>
+        .photo-button {
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+            transition: all 0.3s ease;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .photo-button img {
+            display: block;
+            width: 200px;
+            height: auto;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .photo-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #ff6b88, 0 0 40px rgba(255, 107, 136, 0.5);
+        }
+        
+        .photo-button:hover img {
+            filter: brightness(1.1);
+        }
+        
+        .photo-button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <button class="photo-button" onclick="alert('Кнопка нажата!')">
+        <img src="фотонах/регистрация2.png" alt="Фото">
+    </button>
+</body>
+</html>
